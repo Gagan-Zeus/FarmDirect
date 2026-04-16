@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-on-surface font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+@layer components {
+  /* Primary Button */
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl active:scale-95 transition-all duration-200;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply px-6 py-3 bg-surface-container-high text-primary font-bold rounded-xl hover:bg-surface-container-highest transition-all duration-200;
+  }
+
+  /* Tertiary Button (Amber) */
+  .btn-tertiary {
+    @apply px-6 py-3 bg-gradient-to-r from-tertiary to-tertiary-container text-white font-bold rounded-xl shadow-lg shadow-tertiary/20 hover:shadow-xl active:scale-95 transition-all duration-200;
+  }
+
+  /* Outline Button */
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-outline-variant text-on-surface font-bold rounded-xl hover:bg-surface-container-low transition-all duration-200;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-surface-container-lowest rounded-xl shadow-soft;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full bg-surface-container-highest border-0 border-b-2 border-outline-variant/20 rounded-t-lg p-4 focus:ring-0 focus:border-primary transition-all text-on-surface font-medium;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider;
+  }
+
+  .badge-primary {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .badge-secondary {
+    @apply bg-secondary-container text-on-secondary-container;
+  }
+
+  .badge-tertiary {
+    @apply bg-tertiary/10 text-on-tertiary-fixed-variant;
+  }
+
+  .badge-success {
+    @apply bg-secondary/10 text-secondary;
+  }
+
+  .badge-error {
+    @apply bg-error/10 text-error;
+  }
+
+  /* Navigation item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 text-on-surface-variant font-semibold rounded-xl transition-all hover:bg-surface-container-low hover:translate-x-1 duration-300;
+  }
+
+  .nav-item-active {
+    @apply bg-secondary-container text-primary font-bold;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Ticker animation */
+  .ticker-wrap {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+
+  .ticker {
+    @apply inline-block animate-ticker;
+  }
+
+  /* Icon filled state */
+  .icon-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+/* Material Icons */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bfcaba;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #707a6c;
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  @apply rounded-xl;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply bg-surface-container-lowest rounded-xl shadow-lg;
+}
+
+.leaflet-popup-tip {
+  @apply bg-surface-container-lowest;
+}
